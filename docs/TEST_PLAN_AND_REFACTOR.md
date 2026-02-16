@@ -101,11 +101,6 @@ These tests drive the design of `useWorkflow()` and its return value (nodes, edg
 - Renders an input handle (top center) and an output handle (bottom center) — presence and placement (e.g. data attributes or roles for testing).
 - Does not render handles for other node types if we later add variants (or we test the "question" variant only here).
 
-**File**: `src/components/WorkflowEdge.test.tsx` (or `Edge.test.tsx`)
-
-- Renders a line between two node positions (or node ids); visually we test that it receives source/target and renders (e.g. SVG path or line).
-- Renders a directional indicator (arrow) along the edge (e.g. midway, pointing down for vertical flow).
-
 **File**: `src/components/WorkflowCanvas.test.tsx` (or `Canvas.test.tsx`)
 
 - Renders a dotted grid background (e.g. canvas or div with expected class/attribute).
@@ -141,7 +136,7 @@ These tests drive the design of `useWorkflow()` and its return value (nodes, edg
 | Utils | `utils/id.test.ts` | Unique, non-empty IDs |
 | Hook | `hooks/useWorkflow.test.ts` | Initial state, addNode, edges, question rotation |
 | UI | `components/ui/Button.test.tsx` | Render, click, a11y |
-| Feature | `WorkflowHeader`, `QuestionNode`, `WorkflowEdge`, `WorkflowCanvas` `.test.tsx` | Render and wiring to state/callbacks |
+| Feature | `WorkflowHeader`, `QuestionNode`, `WorkflowCanvas` `.test.tsx` | Render and wiring to state/callbacks |
 | Integration | `App.test.tsx` or `WorkflowBuilder.test.tsx` | Full flow: add node, sequence, content, colors |
 
 ---
@@ -152,7 +147,7 @@ These tests drive the design of `useWorkflow()` and its return value (nodes, edg
 2. **Constants & types**: Add `theme`, `copy`, `questions`, and `workflow` types; write constant tests, then implementation.
 3. **Utils**: Write `id.test.ts` (red), then `id.ts` (green).
 4. **Hook**: Write `useWorkflow.test.ts` (red), then `useWorkflow.ts` (green), then refactor.
-5. **UI**: Button tests → Button component; then header, node, edge, canvas tests → components.
+5. **UI**: Button tests → Button component; then header, node, canvas tests → components.
 6. **Integration**: App/WorkflowBuilder tests → wire state and layout; match design (spacing, padding, alignment per screenshot).
 7. **Refactor**: Extract any repeated logic into shared hooks or utils; keep tests green.
 
